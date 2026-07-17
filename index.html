@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mehwish Birthday 🌸</title>
+
+<style>
+body{
+height:100vh;
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#ffe1ee;
+font-family:Arial;
+overflow:hidden;
+}
+
+.card{
+background:white;
+width:320px;
+padding:30px;
+text-align:center;
+border-radius:25px;
+box-shadow:0 0 25px pink;
+}
+
+h1{
+color:#ff4f91;
+}
+
+p{
+color:#555;
+font-size:17px;
+line-height:1.5;
+}
+
+button{
+background:#ff8fbc;
+color:white;
+border:0;
+padding:12px 20px;
+border-radius:25px;
+margin:8px;
+font-size:16px;
+}
+
+#birthday,#choice,#result{
+display:none;
+}
+
+.love{
+font-size:40px;
+color:#ff4f91;
+animation:beat 1s infinite alternate;
+}
+
+@keyframes beat{
+from{transform:scale(1);}
+to{transform:scale(1.3);}
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:up 5s linear;
+}
+
+@keyframes up{
+from{top:100vh;}
+to{top:-10vh;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card" id="start">
+<h1>Hey Mehwish 🌸</h1>
+<p>A little surprise for you ✨</p>
+<button onclick="openGift()">Open Surprise 💌</button>
+</div>
+
+
+<div class="card" id="birthday">
+<h1>Happy Birthday Mehwish 🎂❤️</h1>
+<p id="msg"></p>
+</div>
+
+
+<div class="card" id="choice">
+<h1>Choose One 💌</h1>
+<p>Which one will you choose? 🌸</p>
+
+<button onclick="one()">Option One ❤️</button>
+
+<button onclick="two()">Option Two 🦋</button>
+</div>
+
+
+<div class="card" id="result">
+<h1 id="answer"></h1>
+<div class="love">❤️ Always Love You ❤️</div>
+</div>
+
+
+<script>
+
+function openGift(){
+
+start.style.display="none";
+birthday.style.display="block";
+
+let text=
+"Tum meri zindagi ki sabse pyari wajah ho ❤️\n\n"+
+"Allah tumhe hamesha khush rakhe aur kamyab kare 🤍\n\n"+
+"Tumhari muskurahat hamesha salamat rahe 🌸\n\n"+
+"Tumhari har dua qabool ho ✨\n\n"+
+"Keep smiling and stay happy ❤️";
+
+let i=0;
+
+function type(){
+if(i<text.length){
+msg.innerHTML+=text[i];
+i++;
+setTimeout(type,40);
+}
+else{
+setTimeout(()=>{
+birthday.style.display="none";
+choice.style.display="block";
+},2000);
+}
+}
+
+type();
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},400);
+
+}
+
+
+function one(){
+choice.style.display="none";
+result.style.display="block";
+answer.innerHTML="Option One ❤️<br><br>A Congratulations you choose to a mother of my daughter ✨";
+}
+
+
+function two(){
+choice.style.display="none";
+result.style.display="block";
+answer.innerHTML="Option Two 🦋<br><br>A Congratulations you choose to be my begum 🌸";
+}
+
+</script>
+
+</body>
+</html>
